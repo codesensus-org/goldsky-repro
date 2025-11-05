@@ -1,0 +1,4 @@
+type Balance @entity(immutable: false) {
+  id: Bytes! # address
+  balance: BigInt!
+}

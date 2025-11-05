@@ -1,0 +1,26 @@
+specVersion: 1.2.0
+indexerHints:
+  prune: never
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: USD0++
+    network: mainnet
+    source:
+      abi: Usd0PP
+      address: "0x35D8949372D46B7a3D5A56006AE77B215fc69bC0"
+      startBlock: 20025769
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Balance
+      abis:
+        - name: Usd0PP
+          file: ./abis/Usd0PP.json
+      eventHandlers:
+        - event: Transfer(indexed address,indexed address,uint256)
+          handler: handleTransfer
+      file: ./src/usd0pp.ts
