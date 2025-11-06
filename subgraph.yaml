@@ -9,8 +9,12 @@ dataSources:
     network: mainnet
     source:
       abi: Usd0PP
-      address: "0x35D8949372D46B7a3D5A56006AE77B215fc69bC0"
+      address: '0x35D8949372D46B7a3D5A56006AE77B215fc69bC0'
       startBlock: 20025769
+    context:
+      attempt:
+        type: Int
+        data: 1
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.7
